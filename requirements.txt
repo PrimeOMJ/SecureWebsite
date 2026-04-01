@@ -1,0 +1,4 @@
+Flask
+Werkzeug
+python-dotenv
+Pillow>=10.0.0

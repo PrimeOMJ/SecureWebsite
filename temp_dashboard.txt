@@ -1,0 +1,90 @@
+DASHBOARD_PAGE = '''
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+        h2 { color: #333; margin-bottom: 20px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #764ba2; transform: translateY(-2px); }
+        .admin-badge {
+            background: gold;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .security-stats {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 12px;
+            text-align: left;
+        }
+        .security-stats h3 { margin-bottom: 10px; color: #333; }
+        .security-stats li { margin: 5px 0; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome {{ session.username }}! 👋</h2>
+        <p>Role: <strong>{{ session.role }}</strong></p>
+        <p>User ID: {{ session.user_id }}</p>
+        
+        {% if session.role == 'admin' %}
+            <div class="admin-badge">✨ ADMIN ACCESS GRANTED ✨</div>
+        {% endif %}
+        
+        <div>
+            <a href="/profile" class="btn">📸 Profile</a>
+            <a href="/" class="btn">🏠 Home</a>
+            <a href="/logout" class="btn">🚪 Logout</a>
+        </div>
+        
+        <div class="security-stats">
+            <h3>🛡️ Security Features Active</h3>
+            <ul>
+                <li>✅ Password hashing (pbkdf2:sha256)</li>
+                <li>✅ SQL injection protection</li>
+                <li>✅ XSS protection (auto-escaping)</li>
+                <li>✅ CSRF token validation</li>
+                <li>✅ Rate limiting (5 attempts → lockout)</li>
+                <li>✅ Secure file upload validation</li>
+                <li>✅ Login attempt logging</li>
+                <li>✅ Session security (HTTPOnly, SameSite)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+'''
